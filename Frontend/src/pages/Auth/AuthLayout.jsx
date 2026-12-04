@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import './AuthLayout.css'
 
 function BrandMark() {
@@ -14,10 +15,10 @@ function AuthLayout({ children }) {
   return (
     <main className="auth-page">
       <section className="auth-promo" aria-label="About NEXORA">
-        <a className="auth-brand auth-brand-light" href="/" aria-label="NEXORA home">
+        <Link className="auth-brand auth-brand-light" to="/" aria-label="NEXORA home">
           <BrandMark />
           <span>NEXORA</span>
-        </a>
+        </Link>
 
         <div className="auth-promo-copy">
           <span className="auth-eyebrow"><span /> YOUR PEOPLE. YOUR MOMENTS.</span>
@@ -44,10 +45,10 @@ function AuthLayout({ children }) {
       </section>
 
       <section className="auth-panel">
-        <a className="auth-brand auth-brand-mobile" href="/" aria-label="NEXORA home">
+        <Link className="auth-brand auth-brand-mobile" to="/" aria-label="NEXORA home">
           <BrandMark />
           <span>NEXORA</span>
-        </a>
+        </Link>
         <div className="auth-content">{children}</div>
         <footer className="auth-footer">
           <span>© 2025 NEXORA</span>

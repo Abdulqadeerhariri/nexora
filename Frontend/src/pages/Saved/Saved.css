@@ -62,6 +62,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
+  align-items: start;
 }
 
 .saved-post-card {
@@ -75,27 +76,35 @@
 
 .saved-post-image-wrap {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 190px;
   overflow: hidden;
-  aspect-ratio: 1.62 / 1;
-  background: var(--input-bg);
+  background: #0f172a;
 }
 
-.saved-post-image-wrap > img {
+.saved-post-image-wrap > img,
+.saved-post-image-wrap > .saved-post-media {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform var(--transition-smooth);
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
-.saved-post-card:hover .saved-post-image-wrap > img {
-  transform: scale(1.035);
+.saved-error-state {
+  margin: 0 0 10px;
+  color: #d92d20;
+  font-size: 11px;
 }
 
 .saved-post-unsave {
   position: absolute;
   right: 6px;
   bottom: 6px;
+  z-index: 1;
   display: grid;
   width: 23px;
   height: 23px;
@@ -107,28 +116,13 @@
   cursor: pointer;
 }
 
-.saved-post-unsave:hover {
+.saved-post-unsave:hover:not(:disabled) {
   background: var(--brand);
 }
 
-.saved-video-play {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--white);
-}
-
-.saved-video-duration {
-  position: absolute;
-  right: 7px;
-  top: 7px;
-  padding: 3px 5px;
-  border-radius: var(--radius-xs);
-  background: rgb(17 24 39 / 75%);
-  color: var(--white);
-  font-size: 8px;
-  font-weight: 600;
+.saved-post-unsave:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 .saved-post-info {
@@ -142,12 +136,14 @@
   gap: 5px;
 }
 
-.saved-post-author > img {
+.saved-post-author > img,
+.saved-post-author > .avatar {
   width: 22px;
   height: 22px;
   flex: 0 0 auto;
   border-radius: 50%;
   object-fit: cover;
+  font-size: 10px;
 }
 
 .saved-post-author > div {
@@ -243,6 +239,10 @@
   .saved-post-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .saved-post-image-wrap {
+    height: 180px;
+  }
 }
 
 @media (max-width: 820px) {
@@ -255,6 +255,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
+
+  .saved-post-image-wrap {
+    height: 200px;
+  }
 }
 
 @media (max-width: 560px) {
@@ -263,8 +267,12 @@
   }
 
   .saved-post-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .saved-post-image-wrap {
+    height: 260px;
   }
 
   .saved-post-info {

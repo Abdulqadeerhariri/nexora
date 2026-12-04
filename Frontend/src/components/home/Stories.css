@@ -12,7 +12,7 @@
 .story-image-wrap {
   position: relative;
   overflow: hidden;
-  height: 96px;
+  height: 170px;
   border-radius: var(--radius-card);
   background: var(--input-bg);
 }
@@ -45,6 +45,7 @@
   border-radius: 50%;
   background: var(--brand);
   color: var(--white);
+  cursor: pointer;
 }
 
 .story-name {

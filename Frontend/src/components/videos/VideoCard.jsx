@@ -1,32 +1,44 @@
 import Icon from '../home/Icon.jsx'
+import Avatar from '../common/Avatar.jsx'
 import './VideoCard.css'
 
 function VideoCard({ video }) {
+  const creator = video.user?.fullName || 'Unknown creator'
+  const createdAt = video.createdAt
+    ? new Date(video.createdAt).toLocaleString()
+    : 'Date unavailable'
+
   return (
     <article className="video-card">
       <div className="video-thumbnail">
-        <img src={video.image} alt="" />
-        <div className="video-play" aria-hidden="true">
-          <Icon name="playCircle" size={34} />
-        </div>
-        <span className="video-duration">{video.duration}</span>
+        <video
+          src={video.mediaUrl}
+          controls
+          preload="metadata"
+          playsInline
+          aria-label={video.caption || 'Video post'}
+        >
+          Your browser does not support video playback.
+        </video>
       </div>
       <div className="video-card-content">
         <div className="video-creator">
-          <img src={video.avatar} alt="" className="avatar video-avatar" />
+          <Avatar
+            src={video.user?.profilePic || video.user?.avatar || video.avatar}
+            name={creator}
+            alt=""
+            className="avatar video-avatar"
+          />
           <div className="video-creator-info">
-            <strong>{video.creator}</strong>
-            <span>{video.time}</span>
+            <strong>{creator}</strong>
+            <span>{createdAt}</span>
           </div>
-          <button className="video-more" aria-label={`More options for ${video.title}`}>
-            <Icon name="more" size={17} />
-          </button>
         </div>
-        <h2 className="video-title">{video.title}</h2>
-        <div className="video-stats">
-          <span><Icon name="eye" size={13} />{video.views}</span>
-          <span><Icon name="heart" size={13} />{video.likes}</span>
-          <button className="video-save" aria-label={`Save ${video.title}`}><Icon name="bookmark" size={14} /></button>
+        <h2 className="video-title">{video.caption || 'Video post'}</h2>
+        <div className="video-stats" aria-label="Video post statistics">
+          <span><Icon name="like" size={13} />{video.likesCount ?? 0} likes</span>
+          <span><Icon name="comment" size={13} />{video.commentsCount ?? 0} comments</span>
+          <span><Icon name="bookmark" size={13} />{video.savesCount ?? 0} saves</span>
         </div>
       </div>
     </article>
@@ -34,3 +46,4 @@ function VideoCard({ video }) {
 }
 
 export default VideoCard
+

@@ -59,6 +59,22 @@
   color: var(--text-soft);
 }
 
+.search-field button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.search-field button:hover {
+  color: var(--brand);
+}
+
 .header-actions {
   display: flex;
   flex: 0 0 220px;
@@ -141,7 +157,8 @@
   padding: 0;
 }
 
-.profile-menu img {
+.profile-menu img,
+.profile-menu .avatar {
   width: 30px;
   height: 30px;
   border: 2px solid var(--white);

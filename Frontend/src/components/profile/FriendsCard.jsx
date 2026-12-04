@@ -1,4 +1,5 @@
 import Icon from '../home/Icon.jsx'
+import Avatar from '../common/Avatar.jsx'
 
 const friends = [
   {
@@ -28,7 +29,7 @@ function FriendsCard() {
       <div className="profile-friends-list">
         {friends.map((friend) => (
           <div className="profile-friend" key={friend.name}>
-            <img className="avatar" src={friend.avatar} alt="" />
+            <Avatar className="avatar" src={friend.avatar} name={friend.name} alt="" />
             <div><strong>{friend.name}</strong><span>{friend.mutual}</span></div>
             <Icon name="chevron" size={14} />
           </div>
@@ -39,3 +40,4 @@ function FriendsCard() {
 }
 
 export default FriendsCard
+

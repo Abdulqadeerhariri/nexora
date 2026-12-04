@@ -28,6 +28,34 @@
   height: 28px;
 }
 
+.avatar-initial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.avatar-initial.avatar-md {
+  font-size: 15px;
+}
+
+.avatar-initial.avatar-sm {
+  font-size: 14px;
+}
+
+.avatar-initial.avatar-xs {
+  font-size: 12px;
+}
+
+.profile-avatar.avatar-initial {
+  font-size: 34px;
+}
+
 .section-card {
   padding: 15px;
 }

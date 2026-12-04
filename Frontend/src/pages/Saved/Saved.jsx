@@ -1,146 +1,77 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import axios from 'axios'
 import Icon from '../../components/home/Icon.jsx'
+import Avatar from '../../components/common/Avatar.jsx'
 import './Saved.css'
-
-const savedPosts = [
-  {
-    id: 'mountain-lake',
-    type: 'photo',
-    author: 'Zahra Mohammadi',
-    time: '2 days ago',
-    caption: 'Nature is the best therapy. 💚💙',
-    likes: '245',
-    comments: '32',
-    image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=720&h=440&q=85',
-    alt: 'Clear mountain lake with peaks in the background',
-  },
-  {
-    id: 'city-evening',
-    type: 'photo',
-    author: 'Ahmad Khan',
-    time: '3 days ago',
-    caption: 'Somewhere in the city. 🌆',
-    likes: '412',
-    comments: '56',
-    image: 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=720&h=440&q=85',
-    alt: 'City skyline glowing at sunset',
-  },
-  {
-    id: 'forest-path',
-    type: 'video',
-    author: 'Sara Rahimi',
-    time: '5 days ago',
-    caption: 'Peaceful morning walk. 🌿',
-    likes: '320',
-    comments: '44',
-    image: 'https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=720&h=440&q=85',
-    alt: 'Sunlight shining along a green forest path',
-    duration: '0:28',
-  },
-  {
-    id: 'morning-coffee',
-    type: 'photo',
-    author: 'Omid Farahi',
-    time: '6 days ago',
-    caption: 'Good coffee, better mood. ☕',
-    likes: '198',
-    comments: '21',
-    image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=720&h=440&q=85',
-    alt: 'Coffee with a mountain view',
-  },
-  {
-    id: 'alpine-view',
-    type: 'video',
-    author: 'Laila Safi',
-    time: '1 week ago',
-    caption: 'A view worth remembering. 🏔️',
-    likes: '286',
-    comments: '39',
-    image: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=720&h=440&q=85',
-    alt: 'Snow-covered mountain peaks',
-    duration: '1:12',
-  },
-  {
-    id: 'mountain-reflection',
-    type: 'photo',
-    author: 'Fatima Noori',
-    time: '1 week ago',
-    caption: 'A little quiet makes a big difference. ✨',
-    likes: '174',
-    comments: '18',
-    image: 'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=720&h=440&q=85',
-    alt: 'Mountain landscape reflected in a lake',
-  },
-  {
-    id: 'city-architecture',
-    type: 'photo',
-    author: 'Bilal Ahmad',
-    time: '2 weeks ago',
-    caption: 'Beautiful details around every corner.',
-    likes: '209',
-    comments: '27',
-    image: 'https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=720&h=440&q=85',
-    alt: 'Historic city architecture beneath a bright sky',
-  },
-  {
-    id: 'sunset-beach',
-    type: 'photo',
-    author: 'Ayesha Khan',
-    time: '2 weeks ago',
-    caption: 'Chasing the last light of the day. 🌅',
-    likes: '367',
-    comments: '41',
-    image: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=720&h=440&q=85',
-    alt: 'Warm sunset over a beach',
-  },
-]
-
-const authors = {
-  'Zahra Mohammadi': 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=96&h=96&q=80',
-  'Ahmad Khan': 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=96&h=96&q=80',
-  'Sara Rahimi': 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=96&h=96&q=80',
-  'Omid Farahi': 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=96&h=96&q=80',
-  'Laila Safi': 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=96&h=96&q=80',
-  'Fatima Noori': 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=96&h=96&q=80',
-  'Bilal Ahmad': 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=96&h=96&q=80',
-  'Ayesha Khan': 'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=96&h=96&q=80',
-}
-
-function SavedPostCard({ post }) {
-  return (
-    <article className="saved-post-card">
-      <div className="saved-post-image-wrap">
-        <img src={post.image} alt={post.alt} />
-        {post.type === 'video' && (
-          <>
-            <span className="saved-video-play"><Icon name="playCircle" size={34} /></span>
-            <span className="saved-video-duration">{post.duration}</span>
-          </>
-        )}
-        <button type="button" className="saved-post-unsave" aria-label={`Remove ${post.author}'s post from saved posts`}>
-          <Icon name="bookmark" size={14} fill="currentColor" />
-        </button>
-      </div>
-      <div className="saved-post-info">
-        <div className="saved-post-author">
-          <img src={authors[post.author]} alt="" />
-          <div><strong>{post.author}</strong><span>{post.time}</span></div>
-          <button type="button" aria-label={`More options for ${post.author}'s post`}><Icon name="more" size={14} /></button>
-        </div>
-        <p>{post.caption}</p>
-        <div className="saved-post-stats">
-          <span><Icon name="heart" size={12} />{post.likes}</span>
-          <span><Icon name="comment" size={12} />{post.comments}</span>
-          <span className="saved-post-kind">{post.type === 'video' ? 'Video' : 'Photo'}</span>
-        </div>
-      </div>
-    </article>
-  )
-}
 
 function Saved() {
   const [activeType, setActiveType] = useState('photo')
-  const visiblePosts = savedPosts.filter((post) => post.type === activeType)
+  const [savedItems, setSavedItems] = useState([])
+  const [errorMessage, setErrorMessage] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+  const [removingPostId, setRemovingPostId] = useState(null)
+
+  useEffect(() => {
+    let isCurrent = true
+
+    const getAllSavedPosts = async () => {
+      setIsLoading(true)
+      setErrorMessage('')
+      try {
+        const response = await axios.get('http://localhost:3000/api/save/saved-posts', {
+          withCredentials: true,
+        })
+        if (isCurrent) {
+          setSavedItems(Array.isArray(response.data?.savedPosts) ? response.data.savedPosts : [])
+        }
+      } catch (error) {
+        if (isCurrent) {
+          console.error('Could not fetch saved posts:', error.response?.data || error.message)
+          setErrorMessage(error.response?.data?.message || 'Unable to load saved posts. Please try again.')
+        }
+      } finally {
+        if (isCurrent) {
+          setIsLoading(false)
+        }
+      }
+    }
+
+    getAllSavedPosts()
+
+    return () => {
+      isCurrent = false
+    }
+  }, [])
+
+  const handleUnsave = async (postId) => {
+    if (!postId || removingPostId) return
+
+    setRemovingPostId(postId)
+    setErrorMessage('')
+    try {
+      await axios.post(`http://localhost:3000/api/save/${postId}`, {}, {
+        withCredentials: true,
+      })
+      setSavedItems((prev) => prev.filter((item) => item.post?._id !== postId))
+    } catch (error) {
+      console.error('Could not unsave post:', error.response?.data || error.message)
+      setErrorMessage(error.response?.data?.message || 'Unable to unsave post. Please try again.')
+    } finally {
+      setRemovingPostId(null)
+    }
+  }
+
+  const visibleItems = savedItems.filter((item) => {
+    const postType = item.post?.type === 'video' ? 'video' : 'photo'
+    return postType === activeType
+  })
+
+  const formatPostTime = (value) => {
+    if (!value) return 'Saved post'
+    const date = new Date(value)
+    if (Number.isNaN(date.getTime())) return 'Saved post'
+    return date.toLocaleString()
+  }
 
   return (
     <section className="saved-page" aria-label="Saved Posts">
@@ -164,9 +95,78 @@ function Saved() {
           </button>
         ))}
       </nav>
+
+      {errorMessage && <p className="saved-error-state" role="alert">{errorMessage}</p>}
+
       <div className="saved-post-grid" aria-live="polite">
-        {visiblePosts.length ? (
-          visiblePosts.map((post) => <SavedPostCard key={post.id} post={post} />)
+        {isLoading ? (
+          <div className="feed-loader" role="status" aria-live="polite">
+            <span className="feed-loader-spinner" aria-hidden="true" />
+            <span>Loading saved posts...</span>
+          </div>
+        ) : visibleItems.length ? (
+          visibleItems.map((item) => {
+            const post = item.post
+            if (!post) return null
+
+            const author = post.user || {}
+            const authorName = author.fullName || 'Unknown user'
+            const authorImage = author.profilePicUrl || author.profilePic || author.avatar
+            const isVideo = post.type === 'video'
+            const mediaSrc = post.mediaUrl || post.imgUrl || post.video
+            const isRemoving = removingPostId === post._id
+
+            return (
+              <article className="saved-post-card" key={item._id || post._id}>
+                <div className="saved-post-image-wrap">
+                  {isVideo ? (
+                    <video
+                      className="saved-post-media"
+                      src={mediaSrc}
+                      controls
+                      playsInline
+                      preload="metadata"
+                    />
+                  ) : (
+                    <img
+                      src={mediaSrc}
+                      alt={post.caption || 'Saved post'}
+                      loading="lazy"
+                    />
+                  )}
+                  <button
+                    type="button"
+                    className="saved-post-unsave"
+                    aria-label="Unsave post"
+                    title="Unsave post"
+                    onClick={() => handleUnsave(post._id)}
+                    disabled={isRemoving}
+                  >
+                    <Icon name="bookmark" size={13} fill="white" />
+                  </button>
+                </div>
+
+                <div className="saved-post-info">
+                  <div className="saved-post-author">
+                    <Avatar className="avatar avatar-xs" src={authorImage} name={authorName} alt={authorName} loading="lazy" />
+                    <div>
+                      <strong>{authorName}</strong>
+                      <span>{formatPostTime(post.createdAt)}</span>
+                    </div>
+                  </div>
+
+                  <p>{post.caption?.trim() || 'No caption'}</p>
+
+                  <div className="saved-post-stats" aria-label="Post stats">
+                    <span><Icon name="like" size={11} /> {post.likesCount ?? 0}</span>
+                    <span><Icon name="comment" size={11} /> {post.commentsCount ?? 0}</span>
+                    <span><Icon name="save" size={11} /> {post.savesCount ?? 0}</span>
+                    <span className="saved-post-kind">{isVideo ? 'Video' : 'Photo'}</span>
+                  </div>
+                </div>
+              </article>
+            )
+          })
         ) : (
           <p className="saved-empty-state">No saved {activeType}s to show.</p>
         )}

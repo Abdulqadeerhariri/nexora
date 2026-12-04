@@ -9,7 +9,38 @@
     <title>NEXORA | Home</title>
   </head>
   <body>
-    <div id="root"></div>
+    <script>
+      try {
+        if (localStorage.getItem('nexora-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      } catch {}
+    </script>
+    <div id="root">
+      <main
+        role="status"
+        aria-live="polite"
+        style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--main-bg,#fff);color:var(--text-primary,#111827);font-family:Inter,Arial,sans-serif"
+      >
+        <div style="display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;letter-spacing:.08em">
+          <img src="/nexora.svg" alt="" width="42" height="42" />
+          <span>NEXORA</span>
+        </div>
+        <span
+          aria-hidden="true"
+          style="width:32px;height:32px;border:3px solid var(--border-color,#e5e7eb);border-top-color:var(--brand,#2563eb);border-radius:50%;animation:loading-spin .8s linear infinite"
+        ></span>
+        <span style="color:var(--text-secondary,#6b7280);font-size:14px">Loading...</span>
+      </main>
+    </div>
+    <style>
+      @keyframes loading-spin {
+        to { transform: rotate(360deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #root main > span[aria-hidden="true"] { animation-duration: 2s !important; }
+      }
+    </style>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

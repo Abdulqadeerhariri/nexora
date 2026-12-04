@@ -14,37 +14,12 @@
   background: var(--input-bg);
 }
 
-.video-thumbnail > img {
+.video-thumbnail > video {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform var(--transition-smooth);
-}
-
-.video-card:hover .video-thumbnail > img {
-  transform: scale(1.035);
-}
-
-.video-play {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: var(--white);
-}
-
-.video-duration {
-  position: absolute;
-  right: 7px;
-  bottom: 7px;
-  padding: 3px 5px;
-  border-radius: var(--radius-xs);
-  background: var(--overlay-bg);
-  color: var(--white);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1;
+  background: #000;
 }
 
 .video-card-content {

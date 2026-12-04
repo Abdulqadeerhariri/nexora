@@ -1,4 +1,9 @@
+import { useEffect, useState } from 'react'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
+import axios from 'axios'
 import Icon from '../Icon.jsx'
+import Avatar from '../../common/Avatar.jsx'
+import { useAuth } from '../../../context/useAuth.js'
 import './Header.css'
 
 function BrandMark() {
@@ -12,31 +17,98 @@ function BrandMark() {
 }
 
 function Header({ activePage }) {
+  const { user } = useAuth()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const [unreadCount, setUnreadCount] = useState(0)
+  const [search, setSearch] = useState(
+    () => new URLSearchParams(location.search).get('search') || ''
+  )
+
+  const navigateToSearch = (value) => {
+    const searchTerm = value.trim()
+    const destination = searchTerm
+      ? `/explore?search=${encodeURIComponent(searchTerm)}`
+      : '/explore'
+    navigate(destination, { replace: true })
+  }
+
+  const handleSearch = (event) => {
+    event.preventDefault()
+    navigateToSearch(search)
+  }
+
+  const handleSearchChange = (event) => {
+    const value = event.target.value
+    setSearch(value)
+    navigateToSearch(value)
+  }
+
+  useEffect(() => {
+    if (!user) return undefined
+
+    let cancelled = false
+
+    const fetchUnreadCount = async () => {
+      try {
+        const response = await axios.get('http://localhost:3000/api/notification/unread-count', {
+          withCredentials: true,
+        })
+
+        if (!cancelled) {
+          setUnreadCount(Number(response.data?.unreadCount) || 0)
+        }
+      } catch (error) {
+        if (!cancelled) {
+          console.error('Could not load unread notification count:', error.response?.data || error.message)
+        }
+      }
+    }
+
+    fetchUnreadCount()
+
+    return () => {
+      cancelled = true
+    }
+  }, [user, activePage])
+
   return (
     <header className="topbar">
-      <a className="brand" href="#" aria-label="NEXORA home">
+      <Link className="brand" to="/" aria-label="NEXORA home">
         <BrandMark />
         <span>NEXORA</span>
-      </a>
-      <label className="search-field">
-        <Icon name="search" size={16} />
-        <input aria-label="Search" placeholder="Search people, posts, or photos..." />
-      </label>
+      </Link>
+      <form className="search-field" role="search" onSubmit={handleSearch}>
+        <input
+          aria-label="Search people"
+          name="search"
+          placeholder="Search people or users..."
+          value={search}
+          onChange={handleSearchChange}
+        />
+        <button type="submit" aria-label="Search people">
+          <Icon name="search" size={16} />
+        </button>
+      </form>
       <div className="header-actions" aria-label="Quick navigation">
-        <a className={`icon-button${activePage === 'Home' ? ' is-current' : ''}`} href="/" aria-label="Home">
+        <Link className={`icon-button${activePage === 'Home' ? ' is-current' : ''}`} to="/" aria-label="Home">
           <Icon name="home" size={19} className={activePage === 'Home' ? 'filled' : ''} fill={activePage === 'Home' ? 'currentColor' : 'none'} />
-        </a>
-        <a className={`icon-button${activePage === 'Videos' ? ' is-current' : ''}`} href="/videos" aria-label="Videos">
+        </Link>
+        <Link className={`icon-button${activePage === 'Videos' ? ' is-current' : ''}`} to="/videos" aria-label="Videos">
           <Icon name="video" size={18} />
-        </a>
-        <a className={`icon-button${activePage === 'Notifications' ? ' is-current' : ''}`} href="/notifications" aria-label="Notifications">
+        </Link>
+        <Link
+          className={`icon-button${activePage === 'Notifications' ? ' is-current' : ''}`}
+          to="/notifications"
+          aria-label={unreadCount > 0 ? `Notifications (${unreadCount} unread)` : 'Notifications'}
+        >
           <Icon name="bell" size={18} />
-          <span className="notification-dot">3</span>
-        </a>
-        <a className={`profile-menu${activePage === 'Profile' ? ' is-profile-current' : ''}`} href="/profile" aria-label="Your profile">
-          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=96&h=96&q=80" alt="" />
+          {user && unreadCount > 0 ? <span className="notification-dot">{unreadCount > 99 ? '99+' : unreadCount}</span> : null}
+        </Link>
+        <Link className={`profile-menu${activePage === 'Profile' ? ' is-profile-current' : ''}`} to="/profile" aria-label="Your profile">
+          <Avatar src={user?.profilePic} name={user?.fullName} alt="" className="avatar avatar-xs" />
           <span aria-hidden="true">⌄</span>
-        </a>
+        </Link>
       </div>
     </header>
   )

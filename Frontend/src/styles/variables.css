@@ -33,6 +33,7 @@
   --cover-bg: #EAF0F7;
   --success: #16A34A;
   --error: #DC2626;
+  --active-bg-error: #ffecec;
   --like-color: #EF4444;
   --white: #FFFFFF;
   --canvas: #F7F9FD;
@@ -68,35 +69,67 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --main-bg: #111827;
-  --sidebar-bg: #172033;
-  --active-bg: #1E3A66;
-  --text-primary: #F9FAFB;
-  --text-secondary: #D1D5DB;
-  --text-heading: #F9FAFB;
-  --text-strong: #F3F4F6;
-  --text-deep: #E5E7EB;
-  --text-body: #E5E7EB;
-  --text-control: #CBD5E1;
-  --text-icon: #A8B5C8;
-  --text-meta: #A8B5C8;
-  --text-faint: #A8B5C8;
-  --text-soft: #A8B5C8;
-  --border-color: #374151;
-  --border-subtle: #374151;
-  --border-light: #374151;
-  --control-border: #4B5563;
-  --card-bg: #1F2937;
-  --input-bg: #374151;
-  --surface-muted: #273449;
-  --surface-hover: #263750;
-  --comment-bg: #273449;
-  --cover-bg: #273449;
-  --canvas: #111827;
+
+  /* Backgrounds */
+  --bg-primary: #0F172A;
+  --bg-secondary: #111827;
+  --bg-card: #172235;
+  --bg-hover: #223049;
+
+  /* Borders */
+  --border-color: #2B3A52;
+
+  /* Text */
+  --text-primary: #F8FAFC;
+  --text-secondary: #B6C2D6;
+  --text-muted: #8899B2;
+
+  /* Primary */
+  --primary: #5B8CFF;
+  --primary-hover: #3B82F6;
+
+  /* Status */
+  --like-color: #FB7185;
+  --success: #34D399;
+  --error: #F87171;
+  --warning: #FBBF24;
+
+  /* App theme mappings */
+  --brand: var(--primary);
+  --brand-hover: var(--primary-hover);
+  --main-bg: var(--bg-primary);
+  --sidebar-bg: var(--bg-secondary);
+  --card-bg: var(--bg-card);
+  --canvas: var(--bg-primary);
+  --panel: var(--bg-card);
+  --sidebar: var(--bg-secondary);
+  --input-bg: var(--bg-secondary);
+  --input: var(--bg-secondary);
+  --active-bg: rgba(91, 140, 255, 0.18);
+  --active-bg-error: rgba(248, 113, 113, 0.16);
+  --surface-muted: var(--bg-hover);
+  --surface-hover: #2A3954;
+  --comment-bg: #1E2C42;
+  --cover-bg: #1E2C42;
+  --border-subtle: var(--border-color);
+  --border-light: var(--border-color);
+  --control-border: #355074;
+  --text-heading: var(--text-primary);
+  --text-strong: var(--text-primary);
+  --text-deep: var(--text-primary);
+  --text-body: #E6EDF8;
+  --text-control: var(--text-secondary);
+  --text-icon: #94A8C7;
+  --text-meta: var(--text-muted);
+  --text-faint: var(--text-muted);
+  --text-soft: #97A8BF;
   --ink: var(--text-primary);
   --muted: var(--text-secondary);
+  --subtle: var(--text-muted);
   --line: var(--border-color);
-  --panel: var(--card-bg);
-  --sidebar: var(--sidebar-bg);
-  --input: var(--input-bg);
+  --like: var(--like-color);
+  --success-color: var(--success);
+  --error-color: var(--error);
+  --overlay-bg: rgb(15 23 42 / 78%);
+  --white: #FFFFFF;
 }
